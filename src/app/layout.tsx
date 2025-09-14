@@ -8,8 +8,13 @@ import { Toaster } from "@/components/ui/sonner";
 export const metadata: Metadata = {
   title: "Manasmitra – AI Mental Health Companion for Students",
   description:
-  "Empathetic, AI-driven mental wellness platform for students with onboarding, resources, passive monitoring, AI fusion insights, counseling, and institutional dashboards."
+    "Empathetic, AI-driven mental wellness platform for students with onboarding, resources, passive monitoring, AI fusion insights, counseling, and institutional dashboards.",
+  icons: [
+    { url: "/favicon-16x16.png", sizes: "16x16" },
+    { url: "/favicon-32x32.png", sizes: "32x32" },
+  ],
 };
+
 
 export default function RootLayout({
   children

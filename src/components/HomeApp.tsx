@@ -7,14 +7,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Brain, Heart, Users, BookOpen, Headphones, Sparkles, Check, ArrowRight, Menu, X, Bot, Activity, Calendar, ChevronRight } from "lucide-react";
-import { PersonalizedOnboarding } from "@/components/personalized-onboarding";
-import { TherapistDirectory } from "@/components/therapist-directory";
+import { PersonalizedOnboarding } from "@/components/PersonalizedOnboarding";
+// import { TherapistDirectory } from "@/components/therapist-directory";
 import { ResourceLibrary } from "@/components/resource-library";
 import { PeerGroups } from "@/components/peer-groups";
 import { StudentDashboard } from "@/components/student-dashboard";
 import { MobileNav } from "@/components/mobile-nav";
 
-type AppTab = "dashboard" | "chat" | "resources" | "community" | "counseling";
+type AppTab = "dashboard" | "chat" | "resources" | "community" | "counseling" | "progress";
 
 interface HomeAppProps {
   onOnboardingComplete?: () => void;
@@ -119,6 +119,18 @@ export const HomeApp = ({ onOnboardingComplete, openCounseling }: HomeAppProps =
               >
                 <Headphones className="mr-2 h-4 w-4" />
                 Counseling
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setActiveTab("progress")}
+                className={cn(
+                  "font-medium transition-colors",
+                  activeTab === "progress" ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <Activity className="mr-2 h-4 w-4" />
+                Progress
               </Button>
             </nav>
 
@@ -237,6 +249,10 @@ export const HomeApp = ({ onOnboardingComplete, openCounseling }: HomeAppProps =
 
           <TabsContent value="community" className="mt-0 space-y-6">
             <PeerGroups />
+          </TabsContent>
+
+          <TabsContent value="progress" className="mt-0 space-y-6">
+          <Card className="p-6">Progress Tracking Coming Soon...</Card>
           </TabsContent>
 
           <TabsContent value="counseling" className="mt-0 space-y-6">

@@ -45,7 +45,7 @@ export interface MainDashboardProps {
   wellnessScore?: number;
   riskLevel?: RiskLevel;
   onConnectCounselor?: () => void;
-  onNavigate?: (dest: "dashboard" | "resources" | "community" | "counseling" | "institution") => void;
+  onNavigate?: (dest: "dashboard" | "resources" | "community" | "counseling" | "institution" | "chat") => void;
 }
 
 const NAV_ITEMS: Array<{key: NavKey;label: string;icon: React.ElementType;}> = [
@@ -261,31 +261,44 @@ export default function MainDashboard({
     onConnectCounselor?.();
   }
 
-  const handleSidebarNavigate = (key: NavKey) => {
-    setActive(key);
-    if (key === "chat") setChatOpen(true);
-    // bubble up to parent tabs
-    if (!onNavigate) return;
-    switch (key) {
-      case "dashboard":
-        onNavigate("dashboard");
-        break;
-      case "resources":
-        onNavigate("resources");
-        break;
-      case "peer":
-        onNavigate("community");
-        break;
-      case "crisis":
-        onNavigate("counseling");
-        break;
-      case "settings":
-        onNavigate("institution");
-        break;
-      default:
-        break;
-    }
-  };
+  // in MainDashboard.tsx
+// ...
+const handleSidebarNavigate = (key: NavKey) => {
+  setActive(key);
+  if (key === "chat") setChatOpen(true);
+  // bubble up to parent tabs
+  if (!onNavigate) return;
+  switch (key) {
+    case "dashboard":
+      onNavigate("dashboard");
+      break;
+    case "resources":
+      onNavigate("resources");
+      break;
+    case "peer":
+      onNavigate("community");
+      break;
+    case "crisis":
+      onNavigate("counseling");
+      break;
+    case "settings":
+      onNavigate("institution"); // Note: You'll need to handle 'institution' in HomeApp.tsx if it's a new route
+      break;
+    case "ai companion chat":
+      onNavigate("chat");
+      setChatOpen(true);
+      break;
+    // 'progress' doesn't have a dedicated tab in HomeApp.tsx, so it might need a different behavior (e.g., scroll to a section)
+    case "progress":
+        // For 'progress', you could either add a new tab to HomeApp or handle a scroll
+        // The current implementation in MainDashboard.tsx doesn't have a corresponding section for it.
+        // It currently only handles 'chat' in a special way.
+      break;
+    default:
+      break;
+  }
+};
+// ...
 
   const suggestions = [
   "I'm feeling anxious about exams.",
@@ -316,19 +329,21 @@ export default function MainDashboard({
 
           <div className="flex items-center justify-between gap-2 p-3">
             <div
-              className={cn(
-                "flex items-center gap-2 overflow-hidden transition-all",
-                sidebarOpen ? "opacity-100" : "opacity-0 w-0"
-              )}
-              aria-hidden={!sidebarOpen}>
+    className={cn(
+      "flex items-center gap-2 overflow-hidden transition-all",
+      sidebarOpen ? "opacity-100" : "opacity-0 w-0"
+    )}
+    aria-hidden={!sidebarOpen}>
 
-              <div className="h-8 w-8 rounded-lg bg-[var(--sidebar-primary)] text-white grid place-items-center shadow-sm">
-                <SmilePlus className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <span className="text-[var(--sidebar-primary)] truncate !font-(family-name:--font-montserrat) !text-[17px] !font-bold">
-                Manasmitra
-              </span>
-            </div>
+    <img
+      src="/logo.jpg"
+      alt="Manasmitra Logo"
+      className="h-8 w-8 rounded-full"
+    />
+    <span className="text-[var(--sidebar-primary)] truncate !font-(family-name:--font-montserrat) !text-[17px] !font-bold">
+      ManasMitra
+    </span>
+  </div>
             <Button
               variant="ghost"
               size="icon"

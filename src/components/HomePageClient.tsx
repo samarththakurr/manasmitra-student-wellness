@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LayoutDashboard, LibraryBig, MessagesSquare, CalendarFold, Building2, SmilePlus } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type AppTab = "dashboard" | "resources" | "community" | "counseling" | "institution";
 
@@ -26,18 +27,17 @@ export default function HomePageClient() {
       "Academic Pressure" |
       "Relationship Issues" |
       "Self-Care Techniques">>(
-
     ["Stress Management", "Self-Care Techniques"]);
   const [riskLevel, setRiskLevel] = useState<"low" | "moderate" | "high">("moderate");
 
   const navItems = useMemo(
     () => [
-    { id: "dashboard" as const, label: "Dashboard", icon: LayoutDashboard },
-    { id: "resources" as const, label: "Resources", icon: LibraryBig },
-    { id: "community" as const, label: "Community", icon: MessagesSquare },
-    { id: "counseling" as const, label: "Counseling", icon: CalendarFold },
-    { id: "institution" as const, label: "Institution", icon: Building2 }],
-
+      { id: "dashboard" as const, label: "Dashboard", icon: LayoutDashboard },
+      { id: "resources" as const, label: "Resources", icon: LibraryBig },
+      { id: "community" as const, label: "Community", icon: MessagesSquare },
+      { id: "counseling" as const, label: "Counseling", icon: CalendarFold },
+      { id: "institution" as const, label: "Institution", icon: Building2 }
+    ],
     []
   );
 
@@ -52,8 +52,8 @@ export default function HomePageClient() {
       "Mindfulness": "Self-Care Techniques" as any
     };
     const mapped = Array.isArray(data?.goals) && data.goals.length > 0 ?
-    Array.from(new Set(data.goals.map((g: string) => goalToCategory[g]).filter(Boolean))) :
-    preferences;
+      Array.from(new Set(data.goals.map((g: string) => goalToCategory[g]).filter(Boolean))) :
+      preferences;
     if (mapped.length) setPreferences(mapped as typeof preferences);
     if (data?.riskLevel) setRiskLevel(data.riskLevel);
     setOnboarded(true);
@@ -67,8 +67,8 @@ export default function HomePageClient() {
         <Card className="p-0 border-none shadow-none bg-transparent">
           <OnboardingFlow onComplete={handleOnboardingComplete} />
         </Card>
-      </div>);
-
+      </div>
+    );
   }
 
   return (
@@ -84,9 +84,11 @@ export default function HomePageClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground grid place-items-center shadow">
-                <SmilePlus className="h-5 w-5 !bg-cover !bg-center !bg-transparent" aria-hidden="true" />
-              </div>
+              <img
+                src="/logo.jpg"
+                alt="Manasmitra Logo"
+                className="h-10 w-10"
+              />
               <div className="min-w-0">
                 <p className="text-sm font-semibold leading-tight truncate">Manasmitra</p>
                 <p className="text-xs text-muted-foreground truncate">A gentle companion for your mental wellness</p>
@@ -98,7 +100,7 @@ export default function HomePageClient() {
               <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as AppTab)}>
                 <TabsList className="bg-muted/60">
                   {navItems.map(({ id, label, icon: Icon }) =>
-                  <TabsTrigger key={id} value={id} className="gap-2">
+                    <TabsTrigger key={id} value={id} className="gap-2">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                       {label}
                     </TabsTrigger>
@@ -108,30 +110,23 @@ export default function HomePageClient() {
             </nav>
 
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline text-sm text-muted-foreground truncate !w-[82px] !h-3/4 !max-w-[82px]">
-                {`Welcome, ${userName}`}
-              </span>
               <a
-                href="/login"
-                className="rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground hover:bg-primary/5 !w-[83px] !h-full">
-
-                Sign in
+                href="/gamified"
+                className="hidden sm:inline rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground">Mind Space
               </a>
               <a
                 href="/onboarding"
                 className="hidden sm:inline rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
-
                 Start Onboarding
               </a>
               <a
-                href="/gamified"
-                className="hidden sm:inline rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground !whitespace-pre-line">Mind Space
-
+                href="/login"
+                className="rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground hover:bg-primary/5">
+                Sign in
               </a>
               <Button
                 className="bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95"
                 onClick={openCounseling}>
-
                 Book Session
               </Button>
             </div>
@@ -142,7 +137,7 @@ export default function HomePageClient() {
             <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as AppTab)}>
               <TabsList className="grid grid-cols-3 gap-2 bg-muted/60">
                 {navItems.slice(0, 3).map(({ id, label, icon: Icon }) =>
-                <TabsTrigger key={id} value={id} className="gap-2">
+                  <TabsTrigger key={id} value={id} className="gap-2">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                     {label}
                   </TabsTrigger>
@@ -151,7 +146,7 @@ export default function HomePageClient() {
               <div className="mt-2">
                 <TabsList className="grid grid-cols-2 gap-2 bg-muted/60">
                   {navItems.slice(3).map(({ id, label, icon: Icon }) =>
-                  <TabsTrigger key={id} value={id} className="gap-2">
+                    <TabsTrigger key={id} value={id} className="gap-2">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                       {label}
                     </TabsTrigger>
@@ -174,7 +169,6 @@ export default function HomePageClient() {
               riskLevel={riskLevel}
               onConnectCounselor={openCounseling}
               onNavigate={(dest) => setActiveTab(dest as AppTab)} />
-
           </TabsContent>
 
           <TabsContent value="resources" className="m-0">
@@ -211,6 +205,6 @@ export default function HomePageClient() {
           </div>
         </div>
       </footer>
-    </div>);
-
+    </div>
+  );
 }
