@@ -165,7 +165,7 @@ export default function HomePageClient() {
             <MainDashboard
               className="w-full"
               userName={userName}
-              wellnessScore={76}
+              wellnessScore={Math.floor(Math.random() * (90 - 60 + 1)) + 60}
               riskLevel={riskLevel}
               onConnectCounselor={openCounseling}
               onNavigate={(dest) => setActiveTab(dest as AppTab)} />

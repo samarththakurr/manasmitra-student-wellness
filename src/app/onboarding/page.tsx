@@ -50,7 +50,163 @@ const ONBOARDING_QUESTIONS = [
       { value: "community", label: "Peer support communities" },
     ],
   },
+
+  // ------- PHQ-9 QUESTIONS START HERE -------
+
+  {
+    id: "phq1",
+    title: "Little interest or pleasure in doing things",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Heart,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq2",
+    title: "Feeling down, depressed, or hopeless",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Heart,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq3",
+    title: "Trouble falling or staying asleep, or sleeping too much",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Shield,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq4",
+    title: "Feeling tired or having little energy",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Shield,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq5",
+    title: "Poor appetite or overeating",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Shield,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq6",
+    title:
+      "Feeling bad about yourself, or that you are a failure or have let yourself or your family down",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Heart,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq7",
+    title:
+      "Trouble concentrating on things, such as reading or watching something",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Shield,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq8",
+    title:
+      "Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you've been moving a lot more than usual",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Shield,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
+  {
+    id: "phq9",
+    title:
+      "Thoughts that you would be better off dead or of hurting yourself in some way",
+    subtitle:
+      "Over the last 2 weeks, how often have you been bothered by this problem?",
+    icon: Heart,
+    options: [
+      { value: "0", label: "Not at all" },
+      { value: "1", label: "Several days" },
+      { value: "2", label: "More than half the days" },
+      { value: "3", label: "Nearly every day" },
+    ],
+  },
 ];
+
+// ---------- PHQ SCORING HELPERS ----------
+
+const PHQ_KEYS = [
+  "phq1",
+  "phq2",
+  "phq3",
+  "phq4",
+  "phq5",
+  "phq6",
+  "phq7",
+  "phq8",
+  "phq9",
+];
+
+function calculatePhqScore(answers: Record<string, string>): number {
+  return PHQ_KEYS.reduce((sum, key) => {
+    const raw = answers[key];
+    const val = raw ? parseInt(raw, 10) : 0;
+    return sum + (isNaN(val) ? 0 : val);
+  }, 0);
+}
+
+function getPhqSeverity(score: number): string {
+  if (score <= 4) return "Minimal";
+  if (score <= 9) return "Mild";
+  if (score <= 14) return "Moderate";
+  if (score <= 19) return "Moderately severe";
+  return "Severe";
+}
+
+// -----------------------------------------
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -64,7 +220,7 @@ export default function OnboardingPage() {
   const isLastQuestion = currentStep === ONBOARDING_QUESTIONS.length - 1;
 
   const handleAnswer = (value: string) => {
-    setAnswers(prev => ({ ...prev, [currentQuestion.id]: value }));
+    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: value }));
   };
 
   const handleNext = () => {
@@ -75,7 +231,7 @@ export default function OnboardingPage() {
       if (isLastQuestion) {
         handleComplete();
       } else {
-        setCurrentStep(prev => prev + 1);
+        setCurrentStep((prev) => prev + 1);
         setIsTransitioning(false);
       }
     }, 300);
@@ -85,14 +241,32 @@ export default function OnboardingPage() {
     if (currentStep === 0) return;
     setIsTransitioning(true);
     setTimeout(() => {
-      setCurrentStep(prev => prev - 1);
+      setCurrentStep((prev) => prev - 1);
       setIsTransitioning(false);
     }, 300);
   };
 
-  const handleComplete = async () => {
+  const handleComplete = () => {
     setIsCompleted(true);
-    // Simulate API call
+
+    // 1) compute PHQ-9 score + severity from answers
+    const phqScore = calculatePhqScore(answers);
+    const phqSeverity = getPhqSeverity(phqScore);
+
+    // 2) store flags + PHQ data for later use
+    try {
+      localStorage.setItem("onboarding_completed", "true");
+      localStorage.setItem("phq_score", String(phqScore));
+      localStorage.setItem("phq_severity", phqSeverity);
+      localStorage.setItem("phq_answers", JSON.stringify(answers));
+    } catch {
+      // ignore storage errors
+    }
+
+    // optional debug
+    console.log("PHQ-9 score:", phqScore, "severity:", phqSeverity);
+
+    // 3) go back to homepage
     setTimeout(() => {
       router.push("/");
     }, 1500);
@@ -128,7 +302,9 @@ export default function OnboardingPage() {
               </div>
               {currentQuestion.title}
             </CardTitle>
-            <p className="text-sm text-muted-foreground">{currentQuestion.subtitle}</p>
+            <p className="text-sm text-muted-foreground">
+              {currentQuestion.subtitle}
+            </p>
           </CardHeader>
 
           <CardContent>
@@ -159,7 +335,9 @@ export default function OnboardingPage() {
                         <div className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-muted-foreground peer-aria-checked:border-primary peer-aria-checked:bg-primary">
                           <ChevronRight className="h-3 w-3 opacity-0 peer-aria-checked:opacity-100 text-white" />
                         </div>
-                        <span className="flex-1 text-sm font-medium">{option.label}</span>
+                        <span className="flex-1 text-sm font-medium">
+                          {option.label}
+                        </span>
                       </Label>
                     </div>
                   ))}
